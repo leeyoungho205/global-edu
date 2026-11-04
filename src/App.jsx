@@ -90,6 +90,8 @@ export default function App() {
           position: 'absolute', top: '24px', left: '24px', bottom: '24px',
           display: 'flex', flexDirection: 'column', gap: '12px',
           width: '210px', overflowY: 'auto', paddingRight: '4px',
+          zIndex: 100, // 지구본 라벨 위로
+
         }}
       >
         {/* 타이틀 */}
@@ -169,7 +171,7 @@ export default function App() {
         style={{
           position: 'absolute', bottom: '24px', left: '50%', transform: 'translateX(-50%)',
           padding: '10px 14px', borderRadius: '18px', display: 'flex', gap: '8px',
-          maxWidth: '55vw', overflowX: 'auto',
+          maxWidth: '55vw', overflowX: 'auto', zIndex: 100, // 지구본 라벨 위로
         }}
       >
         {visibleLandmarks.map((lm) => (

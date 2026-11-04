@@ -48,6 +48,8 @@ export default function InfoPanel({ data, onClose }) {
         borderColor: data.color + '55',
         boxShadow: `0 8px 40px ${data.color}33, 0 8px 32px rgba(0,0,0,0.4)`,
         animation: 'slideIn 0.4s ease',
+        // 지구본 위 라벨(drei Html, z-index 최대 20)보다 위에 오도록
+        zIndex: 100,
       }}
     >
       {/* 닫기 버튼 */}

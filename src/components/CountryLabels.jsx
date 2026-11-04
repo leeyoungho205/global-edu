@@ -72,7 +72,7 @@ function LabelItem({ item, lang, radius, offset }) {
             {/* 국가명 */}
             <div
               style={{
-                fontSize: big ? '22px' : '16px',
+                fontSize: big ? '15px' : '11px',
                 fontWeight: 700,
                 color: '#fff',
                 letterSpacing: '0.02em',
@@ -87,7 +87,7 @@ function LabelItem({ item, lang, radius, offset }) {
             {capital && (
               <div
                 style={{
-                  fontSize: big ? '16px' : '13px',
+                  fontSize: big ? '11px' : '9px',
                   fontWeight: 500,
                   color: '#7dd3fc',
                   marginTop: '3px',
