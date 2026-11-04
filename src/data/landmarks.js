@@ -96,8 +96,8 @@ export const landmarks = [
     lng: 78.0421,
     emoji: '🕌',
     color: '#e879f9',
-    model: 'taj',
-    modelUrl: '/models/taj.glb',
+    model: 'taj', // 지구본 위: 절차적 타지마할(흰 본관+중앙 돔+4첨탑)
+    photo: '/photos/taj.jpg', // 설명 카드: 실제 사진 (위키미디어 CC BY-SA)
     desc: '무굴 황제가 아내를 위해 지은 하얀 대리석 영묘.',
     culture: '영원한 사랑의 상징. 하루 중 빛에 따라 색이 달라 보인다.',
     food: '커리, 난, 비리야니, 탄두리 치킨.',

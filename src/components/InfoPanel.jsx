@@ -73,8 +73,24 @@ export default function InfoPanel({ data, onClose }) {
         ✕
       </button>
 
-      {/* 3D 미니 뷰어 */}
-      <MiniViewer data={data} />
+      {/* 사진이 있으면 실제 사진, 없으면 3D 미니 뷰어 */}
+      {data.photo ? (
+        <img
+          src={data.photo}
+          alt={data.name}
+          style={{
+            width: '100%',
+            height: '180px',
+            objectFit: 'cover',
+            borderRadius: '14px',
+            border: '1px solid rgba(255,255,255,0.1)',
+            marginBottom: '16px',
+            display: 'block',
+          }}
+        />
+      ) : (
+        <MiniViewer data={data} />
+      )}
 
       {/* 나라 / 제목 */}
       <div
