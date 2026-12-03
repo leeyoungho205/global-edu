@@ -47,7 +47,10 @@ export default function MiniViewer({ data }) {
             // 외부 모델 — 자동 정규화되어 일정 크기로 렌더링
             <SpinningGltf url={data.modelUrl} />
           ) : (
-            <LandmarkModel type={type} color={color} />
+            // 절차적 모델 — 키가 큰 탑도 잘리지 않도록 살짝 내리고 줄여서 그림자 위에 세움
+            <group position={[0, -0.5, 0]} scale={0.85}>
+              <LandmarkModel type={type} color={color} />
+            </group>
           )}
           {/* 바닥 그림자로 입체감 강조 */}
           <ContactShadows

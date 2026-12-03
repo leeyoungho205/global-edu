@@ -1,5 +1,9 @@
 import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
+import {
+  LeaningTower, Parthenon, SagradaFamilia, StBasil, Neuschwanstein,
+  BurjKhalifa, AngkorWat, PetronasTowers, GoldenGate, ChichenItza, Moai, Uluru,
+} from './models/WorldLandmarks'
 
 // 절차적(코드로 생성하는) 3D 랜드마크 모델 모음
 // 외부 glTF 파일 없이 Three.js 기본 도형만 조합해 만든다 → 가볍고 즉시 로드.
@@ -319,6 +323,19 @@ export default function LandmarkModel({ type, color, spin = true }) {
     case 'statue': model = <Statue />; break
     case 'christ': model = <Christ />; break
     case 'opera': model = <Opera />; break
+    // ── 직접 제작한 세계 랜드마크 (models/WorldLandmarks.jsx) ──
+    case 'pisa': model = <LeaningTower />; break
+    case 'parthenon': model = <Parthenon />; break
+    case 'sagrada': model = <SagradaFamilia />; break
+    case 'stbasil': model = <StBasil />; break
+    case 'neuschwanstein': model = <Neuschwanstein />; break
+    case 'burj': model = <BurjKhalifa />; break
+    case 'angkor': model = <AngkorWat />; break
+    case 'petronas': model = <PetronasTowers />; break
+    case 'goldengate': model = <GoldenGate />; break
+    case 'chichen': model = <ChichenItza />; break
+    case 'moai': model = <Moai />; break
+    case 'uluru': model = <Uluru />; break
     default: model = <Monument color={color} />
   }
 

@@ -180,13 +180,23 @@ export default function App() {
             onClick={() => setSelected(lm)}
             title={`${lm.country} · ${lm.name}`}
             style={{
-              flexShrink: 0, width: '44px', height: '44px', fontSize: '22px', borderRadius: '12px', cursor: 'pointer',
+              flexShrink: 0, width: '62px', height: '54px', borderRadius: '12px', cursor: 'pointer',
+              display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '2px',
               border: selected?.id === lm.id ? `2px solid ${lm.color}` : '1px solid rgba(255,255,255,0.1)',
               background: selected?.id === lm.id ? `${lm.color}22` : 'rgba(255,255,255,0.05)',
               boxShadow: selected?.id === lm.id ? `0 0 16px ${lm.color}66` : 'none',
             }}
           >
-            {lm.emoji}
+            <span style={{ fontSize: '20px', lineHeight: 1 }}>{lm.emoji}</span>
+            {/* 나라 이름 (같은 나라 랜드마크는 데이터에서 나란히 배치) */}
+            <span
+              style={{
+                fontSize: '10px', fontWeight: 600, color: selected?.id === lm.id ? '#fff' : '#94a3b8',
+                maxWidth: '56px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+              }}
+            >
+              {lm.country}
+            </span>
           </button>
         ))}
       </div>

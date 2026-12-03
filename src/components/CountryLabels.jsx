@@ -9,25 +9,42 @@ import countryLabels from '../data/countryLabels.json'
 const _wp = new THREE.Vector3()
 const _cam = new THREE.Vector3()
 
-// 라벨을 지표면에서 띄우는 배율 (반지름 기준)
-const LIFT_NORMAL = 1.02 // 평소: 표면 바로 위
-const LIFT_OFFSET = 1.06 // 랜드마크와 겹칠 때: 살짝만 띄우고 짧은 지시선으로 연결
+const LIFT = 1.02 // 라벨을 지표면에서 띄우는 배율 (반지름 기준) — 표면 바로 위
+const MIN_SEP_DEG = 7 // 랜드마크와 이 각도(°)보다 가까우면 라벨을 옆으로 비켜 놓음
+
+/**
+ * 라벨 위치를 랜드마크에서 "옆으로" 비켜 놓는다.
+ * - 위로 높이 띄우는 대신 지표면을 따라 랜드마크 반대쪽으로 MIN_SEP_DEG만큼 밀어냄
+ * - 덕분에 모델을 가리지 않으면서 지시선은 아주 짧게 유지된다
+ * @param {THREE.Vector3} labelDir 원래 라벨 방향 (단위 벡터)
+ * @param {THREE.Vector3} landmarkDir 피해야 할 랜드마크 방향 (단위 벡터)
+ * @returns {THREE.Vector3} 새 라벨 방향 (단위 벡터)
+ */
+function pushAway(labelDir, landmarkDir) {
+  // 랜드마크 → 라벨로 향하는 지표면 접선 방향
+  const t = labelDir.clone().sub(landmarkDir.clone().multiplyScalar(labelDir.dot(landmarkDir)))
+  if (t.lengthSq() < 1e-8) t.set(0, 1, 0) // 거의 같은 위치면 북쪽으로
+  t.normalize()
+  const a = THREE.MathUtils.degToRad(MIN_SEP_DEG)
+  return landmarkDir.clone().multiplyScalar(Math.cos(a)).add(t.multiplyScalar(Math.sin(a)))
+}
 
 /**
  * 라벨 하나 — 국가명 + 수도
  * - 뒷면(지구 반대편)으로 가면 자연스럽게 사라짐 (가독성)
- * - 랜드마크에 가려질 위치면 바깥으로 띄우고 연장선(leader line)으로 연결
+ * - 랜드마크와 겹치면 옆으로 비켜 놓고 짧은 지시선(leader line)으로 원래 위치와 연결
  */
-function LabelItem({ item, lang, radius, offset }) {
+function LabelItem({ item, lang, radius, avoid }) {
   const groupRef = useRef()
   const divRef = useRef()
 
-  // 표면 기준점 / 라벨 위치(겹치면 바깥으로 띄움)
+  // 원래 기준점(국가 중심) / 실제 라벨 위치
   const base = useMemo(() => latLngToVector3(item.lat, item.lng, radius), [item, radius])
-  const labelPos = useMemo(
-    () => base.clone().multiplyScalar(offset ? LIFT_OFFSET : LIFT_NORMAL),
-    [base, offset]
-  )
+  const labelPos = useMemo(() => {
+    const dir = base.clone().normalize()
+    const finalDir = avoid ? pushAway(dir, latLngToVector3(avoid.lat, avoid.lng, 1)) : dir
+    return finalDir.multiplyScalar(radius * LIFT)
+  }, [base, avoid, radius])
 
   // 매 프레임: 카메라를 향하는 면이면 보이고, 뒤로 돌면 페이드 아웃
   useFrame((state) => {
@@ -46,8 +63,8 @@ function LabelItem({ item, lang, radius, offset }) {
 
   return (
     <group>
-      {/* 연장선 (겹칠 때만) */}
-      {offset && (
+      {/* 지시선 (비켜 놓았을 때만) */}
+      {avoid && (
         <Line
           points={[base.clone().multiplyScalar(1.005), labelPos]}
           color="#e2e8f0"
@@ -110,17 +127,23 @@ function LabelItem({ item, lang, radius, offset }) {
 
 /**
  * 모든 국가 라벨을 렌더링.
- * landmarks와 가까운(겹치는) 국가는 라벨을 바깥으로 띄워 연장선으로 연결.
+ * 랜드마크와 가까운 국가 라벨은 가장 가까운 랜드마크에서 옆으로 비켜 놓는다.
  */
 export default function CountryLabels({ lang = 'ko', radius = 2, landmarks = [] }) {
-  // 각 라벨이 랜드마크와 겹치는지 미리 계산
+  // 라벨마다 MIN_SEP_DEG 안에 있는 가장 가까운 랜드마크를 미리 찾음
   const items = useMemo(
     () =>
       countryLabels.map((c) => {
-        const overlap = landmarks.some(
-          (lm) => angularDistanceDeg(c.lat, c.lng, lm.lat, lm.lng) < 9
-        )
-        return { ...c, offset: overlap }
+        let avoid = null
+        let best = MIN_SEP_DEG
+        for (const lm of landmarks) {
+          const d = angularDistanceDeg(c.lat, c.lng, lm.lat, lm.lng)
+          if (d < best) {
+            best = d
+            avoid = lm
+          }
+        }
+        return { ...c, avoid }
       }),
     [landmarks]
   )
@@ -133,7 +156,7 @@ export default function CountryLabels({ lang = 'ko', radius = 2, landmarks = [] 
           item={item}
           lang={lang}
           radius={radius}
-          offset={item.offset}
+          avoid={item.avoid}
         />
       ))}
     </>
