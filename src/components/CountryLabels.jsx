@@ -7,6 +7,11 @@ import countryLabels from '../data/countryLabels.json'
 
 // 재사용 임시 벡터 (프레임마다 새로 만들지 않도록)
 const _wp = new THREE.Vector3()
+const _cam = new THREE.Vector3()
+
+// 라벨을 지표면에서 띄우는 배율 (반지름 기준)
+const LIFT_NORMAL = 1.02 // 평소: 표면 바로 위
+const LIFT_OFFSET = 1.06 // 랜드마크와 겹칠 때: 살짝만 띄우고 짧은 지시선으로 연결
 
 /**
  * 라벨 하나 — 국가명 + 수도
@@ -20,19 +25,18 @@ function LabelItem({ item, lang, radius, offset }) {
   // 표면 기준점 / 라벨 위치(겹치면 바깥으로 띄움)
   const base = useMemo(() => latLngToVector3(item.lat, item.lng, radius), [item, radius])
   const labelPos = useMemo(
-    () => (offset ? base.clone().multiplyScalar(1.22) : base.clone().multiplyScalar(1.02)),
+    () => base.clone().multiplyScalar(offset ? LIFT_OFFSET : LIFT_NORMAL),
     [base, offset]
   )
 
   // 매 프레임: 카메라를 향하는 면이면 보이고, 뒤로 돌면 페이드 아웃
   useFrame((state) => {
     if (!groupRef.current || !divRef.current) return
-    groupRef.current.getWorldPosition(_wp)
-    const facing = _wp.clone().normalize().dot(state.camera.position.clone().normalize())
+    groupRef.current.getWorldPosition(_wp).normalize()
+    const facing = _wp.dot(_cam.copy(state.camera.position).normalize())
     // facing: 1(정면) ~ -1(뒷면)
     const op = THREE.MathUtils.clamp((facing - 0.1) / 0.35, 0, 1)
     divRef.current.style.opacity = String(op)
-    divRef.current.style.pointerEvents = 'none'
   })
 
   const name = lang === 'en' ? item.nameEn : item.nameKo
@@ -54,7 +58,7 @@ function LabelItem({ item, lang, radius, offset }) {
       )}
 
       <group ref={groupRef} position={labelPos.toArray()}>
-        {/* distanceFactor를 작게 + 글자를 큰 px로 그려서 "축소 렌더링" → 확대해도 안 깨짐 */}
+        {/* distanceFactor: 카메라가 가까워질수록 라벨도 함께 커짐 */}
         <Html center distanceFactor={2.4} zIndexRange={[20, 0]} style={{ pointerEvents: 'none' }}>
           <div
             ref={divRef}
@@ -87,10 +91,10 @@ function LabelItem({ item, lang, radius, offset }) {
             {capital && (
               <div
                 style={{
-                  fontSize: big ? '11px' : '9px',
+                  fontSize: big ? '13px' : '11px',
                   fontWeight: 500,
                   color: '#7dd3fc',
-                  marginTop: '3px',
+                  marginTop: '2px',
                   textShadow: '0 0 6px rgba(0,0,0,0.95), 0 2px 4px rgba(0,0,0,0.9)',
                 }}
               >

@@ -11,7 +11,7 @@ const TABS = [
 
 /**
  * 선택된 랜드마크 정보를 보여주는 Glass UI 패널
- * - 상단: 인터랙티브 3D 미니 뷰어
+ * - 상단: 실제 사진(data.photo) 또는 인터랙티브 3D 미니 뷰어
  * - 탭: 소개 / 문화 / 음식 / 언어
  */
 export default function InfoPanel({ data, onClose }) {

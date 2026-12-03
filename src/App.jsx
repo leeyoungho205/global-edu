@@ -91,7 +91,6 @@ export default function App() {
           display: 'flex', flexDirection: 'column', gap: '12px',
           width: '210px', overflowY: 'auto', paddingRight: '4px',
           zIndex: 100, // 지구본 라벨 위로
-
         }}
       >
         {/* 타이틀 */}
