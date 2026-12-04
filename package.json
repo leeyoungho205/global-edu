@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "vite build && npx wrangler@4 pages deploy dist --project-name global-edu --branch main"
   },
   "dependencies": {
     "@react-three/drei": "^9.114.0",
