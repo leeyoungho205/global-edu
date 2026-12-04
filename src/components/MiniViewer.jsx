@@ -36,6 +36,7 @@ export default function MiniViewer({ data }) {
           'radial-gradient(circle at 50% 30%, rgba(255,255,255,0.08), rgba(0,0,0,0.2))',
         border: '1px solid rgba(255,255,255,0.1)',
         marginBottom: '16px',
+        position: 'relative', // 제작자 표시를 오른쪽 아래에 겹쳐 놓기 위함
       }}
     >
       <Canvas camera={{ position: [0, 1.2, 4.5], fov: 40 }} dpr={[1, 2]}>
@@ -44,8 +45,11 @@ export default function MiniViewer({ data }) {
         <directionalLight position={[-3, 2, -2]} intensity={0.5} color={color} />
         <Suspense fallback={null}>
           {data.modelUrl ? (
-            // 외부 모델 — 자동 정규화되어 일정 크기로 렌더링
-            <SpinningGltf url={data.modelUrl} />
+            // 외부 모델 — 자세한 버전(modelDetailUrl)을 받는 동안에는
+            // 이미 지구본에서 받아 둔 가벼운 버전을 대신 보여 준다
+            <Suspense fallback={<SpinningGltf url={data.modelUrl} />}>
+              <SpinningGltf url={data.modelDetailUrl || data.modelUrl} />
+            </Suspense>
           ) : (
             // 절차적 모델 — 키가 큰 탑도 잘리지 않도록 살짝 내리고 줄여서 그림자 위에 세움
             <group position={[0, -0.5, 0]} scale={0.85}>
@@ -69,6 +73,27 @@ export default function MiniViewer({ data }) {
           autoRotate={false}
         />
       </Canvas>
+      {/* 3D 모델 제작자 표시 (CC BY 라이선스 조건) — 누르면 원본 모델 페이지로 이동 */}
+      {data.modelCredit && (
+        <a
+          href={data.modelCredit.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            position: 'absolute',
+            right: '8px',
+            bottom: '6px',
+            fontSize: '10px',
+            color: 'rgba(226,232,240,0.75)',
+            textDecoration: 'none',
+            background: 'rgba(0,0,0,0.35)',
+            padding: '2px 6px',
+            borderRadius: '6px',
+          }}
+        >
+          3D: {data.modelCredit.author} · {data.modelCredit.license}
+        </a>
+      )}
     </div>
   )
 }
