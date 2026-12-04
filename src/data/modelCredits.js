@@ -1,0 +1,27 @@
+// 사실적 3D 모델 제작자 정보 (Sketchfab) — 설명 카드 3D 뷰어 아래에 작게 표시한다.
+// CC BY 라이선스는 '누가 만들었는지'를 사용자에게 보여 줘야 한다. 자세한 표는 public/models/CREDITS.md
+export const modelCredits = {
+  eiffel: { author: 'SDC PERFORMANCE™️', license: 'CC BY', url: 'https://sketchfab.com/3d-models/8553f94d06e24cb4b0fde1080f281674' },
+  colosseum: { author: 'Brian Trepanier', license: 'CC BY', url: 'https://sketchfab.com/3d-models/535dc96e586f40bd956ea3cbff810055' },
+  pisa: { author: 'Aglaiapoulida', license: 'CC BY', url: 'https://sketchfab.com/3d-models/f0456bc36bdc4bfd8890f0dfdaf86656' },
+  bigben: { author: 'ManySince910', license: 'CC BY', url: 'https://sketchfab.com/3d-models/9a1c691fac774bcca4e2ba565c4c9d9b' },
+  parthenon: { author: 'Nick G. Gizelis', license: 'CC BY', url: 'https://sketchfab.com/3d-models/d5cc54ccd57a4bdeb3c164a96c677b59' },
+  sagrada: { author: 'Roberto Domínguez', license: 'CC BY', url: 'https://sketchfab.com/3d-models/a53f0cde8a774dcd8e85831218e14e3a' },
+  neuschwanstein: { author: 'Brian Trepanier', license: 'CC BY', url: 'https://sketchfab.com/3d-models/7d6d970009724dbda4fc5c5ffa303577' },
+  stbasil: { author: 'Polskaball', license: 'CC BY', url: 'https://sketchfab.com/3d-models/a0b09745ecfe4cfea590eefcaac1e457' },
+  greatwall: { author: 'jackcc1', license: 'CC BY', url: 'https://sketchfab.com/3d-models/5cc34350e47d4fbc99098ac58911ddf6' },
+  taj: { author: 'Meshick', license: 'CC BY', url: 'https://sketchfab.com/3d-models/1c7e6ccc93d74681ae74c3d71c252789' },
+  tokyotower: { author: 'zebadiahsantos', license: 'CC BY', url: 'https://sketchfab.com/3d-models/5eb3686fb3364ffa8f956eabfa388da6' },
+  angkor: { author: '333DDD', license: 'CC BY', url: 'https://sketchfab.com/3d-models/be70b89f9c264fc19d63dca2ae78b224' },
+  petronas: { author: 'Nurfaamk', license: 'CC BY', url: 'https://sketchfab.com/3d-models/97423ef101ac40d38604e94f72863d00' },
+  burj: { author: 'farhad.Guli', license: 'CC BY', url: 'https://sketchfab.com/3d-models/f8ec435f7f084037a6e7de3540c19173' },
+  pyramid: { author: 'gabriele.l', license: 'CC BY', url: 'https://sketchfab.com/3d-models/20fa1b7c608a43e1814c3744641732a4' },
+  mountain: { author: 'Ignazio Pillitteri', license: 'CC BY', url: 'https://sketchfab.com/3d-models/c5cda3533ed44043a599cfb3fdd35ccd' },
+  statue: { author: 'Gravity Jack', license: 'CC BY', url: 'https://sketchfab.com/3d-models/84094e8d5e724b5c882cf576ca12e44e' },
+  goldengate: { author: 'JuanG3D', license: 'CC BY', url: 'https://sketchfab.com/3d-models/a0ee5a9c285849c0819af5f366be3835' },
+  chichen: { author: 'Graphic solutions', license: 'CC BY-NC', url: 'https://sketchfab.com/3d-models/a073249838ad419c8beb35ff32bebf3d' },
+  christ: { author: 'JuanG3D', license: 'CC BY', url: 'https://sketchfab.com/3d-models/d143e5357efd42529777438d0f72c79c' },
+  moai: { author: 'KrBenyo', license: 'CC BY', url: 'https://sketchfab.com/3d-models/7f6ba4808d5a4bb6b3dc515bd5ec3168' },
+  opera: { author: 'Tanya Shkredova', license: 'CC BY', url: 'https://sketchfab.com/3d-models/8921d6616c10447d9025e4bbb7b9bb7c' },
+  uluru: { author: 'Nate Loper', license: 'CC BY', url: 'https://sketchfab.com/3d-models/89c0028622bc4aae82f08796a6295301' },
+}

@@ -1,4 +1,15 @@
 import { asset } from '../utils/asset'
+import { modelCredits } from './modelCredits'
+
+// 사실적 3D 모델(Sketchfab 무료 모델을 압축한 것) 경로를 만들어 준다.
+// - modelUrl: 지구본 위에 올리는 아주 가벼운 버전 (면 수 약 6천 개)
+// - modelDetailUrl: 설명 카드의 3D 뷰어에서만 받는 자세한 버전 (면 수 약 4만 개)
+// 출처는 public/models/CREDITS.md 참고
+const realModel = (name) => ({
+  modelUrl: asset(`models/globe/${name}.glb`),
+  modelDetailUrl: asset(`models/detail/${name}.glb`),
+  modelCredit: modelCredits[name], // 제작자 표시 (CC BY)
+})
 
 // 나라별 랜드마크 데이터셋
 // Phase 4에서 이 데이터를 통째로 교체해 다양한 교육 자료를 만들 수 있다.
@@ -6,6 +17,7 @@ import { asset } from '../utils/asset'
 // 각 항목 필드 설명:
 // - model: 절차적 3D 모델 종류 (LandmarkModel.jsx에서 사용). 없으면 기본 기념비 모델.
 //          modelUrl(외부 glb)이 없으면 이 직접 제작 모델이 지구본·미니뷰어에 그대로 쓰인다.
+// - modelUrl / modelDetailUrl: 외부 glb 경로 (지구본용 가벼운 버전 / 설명 카드용 자세한 버전)
 // - continent: 대륙 필터용
 // - culture/food/language/funFact: Glass 정보 패널 탭 콘텐츠
 
@@ -30,8 +42,8 @@ export const landmarks = [
     lng: 2.2945,
     emoji: '🗼',
     color: '#60a5fa',
-    model: 'eiffel',
-    modelUrl: asset('models/eiffel.glb'),
+    model: 'eiffel', // 사실적 모델을 불러오는 동안 보이는 직접 제작 모델
+    ...realModel('eiffel'),
     desc: '1889년 파리 만국박람회를 위해 세워진 높이 330m의 철탑.',
     culture: '파리의 상징이자 프랑스 예술과 낭만의 아이콘. 밤마다 5분간 반짝이는 조명쇼가 열린다.',
     food: '크루아상, 바게트, 마카롱, 에스카르고(달팽이 요리).',
@@ -47,8 +59,8 @@ export const landmarks = [
     lng: 12.4922,
     emoji: '🏛️',
     color: '#fbbf24',
-    model: 'colosseum',
-    modelUrl: asset('models/colosseum.glb'),
+    model: 'colosseum', // 사실적 모델을 불러오는 동안 보이는 직접 제작 모델
+    ...realModel('colosseum'),
     desc: '약 2,000년 전 로마 제국이 지은 5만 명 수용 원형 경기장.',
     culture: '검투사 경기와 공연이 열렸던 고대 로마 문화의 중심지.',
     food: '피자, 파스타, 젤라토, 리조또.',
@@ -64,7 +76,8 @@ export const landmarks = [
     lng: 10.3966,
     emoji: '📐',
     color: '#f472b6',
-    model: 'pisa',
+    model: 'pisa', // 사실적 모델을 불러오는 동안 보이는 직접 제작 모델
+    ...realModel('pisa'),
     desc: '기울어진 채로 800년 넘게 서 있는 높이 약 56m의 하얀 대리석 종탑.',
     culture: '피사 대성당의 종탑. 관광객들이 탑을 손으로 받치는 듯한 착시 사진을 찍는 명소다.',
     food: '체치나(병아리콩 전), 파스타, 젤라토, 티라미수.',
@@ -80,8 +93,8 @@ export const landmarks = [
     lng: -0.1246,
     emoji: '🕰️',
     color: '#818cf8',
-    model: 'tower',
-    modelUrl: asset('models/bigben.glb'),
+    model: 'tower', // 사실적 모델을 불러오는 동안 보이는 직접 제작 모델
+    ...realModel('bigben'),
     desc: '런던 국회의사당에 있는 높이 96m의 거대한 시계탑.',
     culture: '영국을 대표하는 랜드마크. 종소리는 BBC 라디오로 생중계된다.',
     food: '피시 앤 칩스, 로스트 비프, 애프터눈 티.',
@@ -97,7 +110,8 @@ export const landmarks = [
     lng: 23.7267,
     emoji: '🏺',
     color: '#93c5fd',
-    model: 'parthenon',
+    model: 'parthenon', // 사실적 모델을 불러오는 동안 보이는 직접 제작 모델
+    ...realModel('parthenon'),
     desc: '기원전 5세기 아테네 아크로폴리스 언덕에 지은 아테나 여신의 신전.',
     culture: '고대 그리스 문명과 서양 건축의 상징. 바깥쪽을 46개의 대리석 기둥이 둘러싸고 있다.',
     food: '수블라키(꼬치구이), 기로스, 그릭 샐러드, 그릭 요거트.',
@@ -113,7 +127,8 @@ export const landmarks = [
     lng: 2.1744,
     emoji: '⛪',
     color: '#fb7185',
-    model: 'sagrada',
+    model: 'sagrada', // 사실적 모델을 불러오는 동안 보이는 직접 제작 모델
+    ...realModel('sagrada'),
     desc: '건축가 가우디가 설계한 바르셀로나의 성당. 1882년에 짓기 시작해 지금도 공사 중이다.',
     culture: '나무와 옥수수처럼 자연을 닮은 곡선과 첨탑이 특징. 가우디의 작품으로 유네스코 세계유산에 올라 있다.',
     food: '파에야, 타파스, 추로스, 하몽.',
@@ -129,7 +144,8 @@ export const landmarks = [
     lng: 10.7498,
     emoji: '🏰',
     color: '#60a5fa',
-    model: 'neuschwanstein',
+    model: 'neuschwanstein', // 사실적 모델을 불러오는 동안 보이는 직접 제작 모델
+    ...realModel('neuschwanstein'),
     desc: '바이에른 왕 루트비히 2세가 알프스 산자락 바위 언덕에 지은 동화 같은 성 (1869년 착공).',
     culture: '디즈니 "잠자는 숲속의 공주" 성의 모티브가 된 곳으로 알려져 있다. "새로운 백조의 돌"이라는 뜻이다.',
     food: '부어스트(소시지), 프레첼, 슈바인스학세(돼지 족발 구이), 감자 요리.',
@@ -145,7 +161,8 @@ export const landmarks = [
     lng: 37.6231,
     emoji: '🧅',
     color: '#f87171',
-    model: 'stbasil',
+    model: 'stbasil', // 사실적 모델을 불러오는 동안 보이는 직접 제작 모델
+    ...realModel('stbasil'),
     desc: '모스크바 붉은 광장에 있는, 알록달록한 양파 모양 돔의 대성당 (1561년 완공).',
     culture: '러시아를 대표하는 건축물. 가운데 뾰족한 탑을 색깔이 모두 다른 8개의 양파 돔이 둘러싸고 있다.',
     food: '보르시(비트 수프), 블리니(얇은 팬케이크), 펠메니(만두).',
@@ -162,8 +179,8 @@ export const landmarks = [
     lng: 116.5704,
     emoji: '🧱',
     color: '#f87171',
-    model: 'wall',
-    modelUrl: asset('models/greatwall.glb'),
+    model: 'wall', // 사실적 모델을 불러오는 동안 보이는 직접 제작 모델
+    ...realModel('greatwall'),
     desc: '총 길이 약 21,000km에 달하는 거대한 방어 성벽.',
     culture: '수천 년에 걸쳐 북방 침입을 막기 위해 쌓은 중국의 자존심.',
     food: '베이징 덕, 만두, 마파두부, 딤섬.',
@@ -179,8 +196,8 @@ export const landmarks = [
     lng: 78.0421,
     emoji: '🕌',
     color: '#e879f9',
-    model: 'taj', // 지구본 위: 절차적 타지마할(흰 본관+중앙 돔+4첨탑)
-    photo: asset('photos/taj.jpg'), // 설명 카드: 실제 사진 (위키미디어 CC BY-SA)
+    model: 'taj', // 사실적 모델을 불러오는 동안 보이는 직접 제작 모델
+    ...realModel('taj'),
     desc: '무굴 황제가 아내를 위해 지은 하얀 대리석 영묘.',
     culture: '영원한 사랑의 상징. 하루 중 빛에 따라 색이 달라 보인다.',
     food: '커리, 난, 비리야니, 탄두리 치킨.',
@@ -213,9 +230,8 @@ export const landmarks = [
     lng: 139.6503,
     emoji: '🏙️',
     color: '#38bdf8',
-    model: 'tower', // 외부 모델 로딩 실패 시 대체용
-    // 외부 glTF 모델 (three.js 공식 호스팅, DRACO 압축) — 도쿄 디오라마
-    modelUrl: 'https://threejs.org/examples/models/gltf/LittlestTokyo.glb',
+    model: 'tower', // 사실적 모델을 불러오는 동안 보이는 직접 제작 모델
+    ...realModel('tokyotower'),
     desc: '약 1,400만 명이 사는 일본의 수도이자 세계 최대 도시권.',
     culture: '전통과 첨단이 공존하는 도시. 시부야 교차로와 아키하바라가 유명하다.',
     food: '스시, 라멘, 텐푸라, 우동.',
@@ -231,7 +247,8 @@ export const landmarks = [
     lng: 103.867,
     emoji: '🛕',
     color: '#a3a3a3',
-    model: 'angkor',
+    model: 'angkor', // 사실적 모델을 불러오는 동안 보이는 직접 제작 모델
+    ...realModel('angkor'),
     desc: '12세기 크메르 제국이 세운, 세계에서 가장 큰 종교 건축물.',
     culture: '캄보디아 국기에도 그려진 나라의 상징. 연꽃 봉오리 모양의 탑 5개가 우뚝 서 있다.',
     food: '아목(코코넛 커리 생선찜), 록락(소고기 볶음), 꾸이띠유(쌀국수).',
@@ -247,7 +264,8 @@ export const landmarks = [
     lng: 101.7116,
     emoji: '🌃',
     color: '#cbd5e1',
-    model: 'petronas',
+    model: 'petronas', // 사실적 모델을 불러오는 동안 보이는 직접 제작 모델
+    ...realModel('petronas'),
     desc: '쿠알라룸푸르에 있는 높이 452m의 쌍둥이 빌딩. 1998~2004년 세계에서 가장 높은 건물이었다.',
     culture: '두 정사각형을 겹친 8각 별(이슬람 전통 문양) 모양으로 설계했다. 41~42층을 잇는 스카이브리지가 유명하다.',
     food: '나시 르막(코코넛 밥), 사테(꼬치구이), 락사, 로티 차나이.',
@@ -263,7 +281,8 @@ export const landmarks = [
     lng: 55.2744,
     emoji: '🏢',
     color: '#38bdf8',
-    model: 'burj',
+    model: 'burj', // 사실적 모델을 불러오는 동안 보이는 직접 제작 모델
+    ...realModel('burj'),
     desc: '두바이에 있는 높이 828m, 세계에서 가장 높은 건물 (2010년 완공).',
     culture: '사막에 피는 꽃(히메노칼리스)을 본뜬 Y자 모양으로 설계해 강한 바람에도 잘 견딘다.',
     food: '샤와르마, 후무스, 마크부스(향신료 쌀 요리), 대추야자.',
@@ -280,8 +299,8 @@ export const landmarks = [
     lng: 31.1342,
     emoji: '🔺',
     color: '#fcd34d',
-    model: 'pyramid',
-    modelUrl: asset('models/pyramid.glb'),
+    model: 'pyramid', // 사실적 모델을 불러오는 동안 보이는 직접 제작 모델
+    ...realModel('pyramid'),
     desc: '약 4,500년 전 지어진 고대 이집트 파라오의 무덤.',
     culture: '세계 7대 불가사의 중 유일하게 남은 고대 건축물.',
     food: '코샤리, 팔라펠, 후무스, 바클라바.',
@@ -297,8 +316,8 @@ export const landmarks = [
     lng: 37.3556,
     emoji: '🏔️',
     color: '#a3e635',
-    model: 'mountain',
-    modelUrl: asset('models/mountain.glb'),
+    model: 'mountain', // 사실적 모델을 불러오는 동안 보이는 직접 제작 모델
+    ...realModel('mountain'),
     desc: '높이 5,895m, 아프리카에서 가장 높은 산.',
     culture: '적도 근처인데도 정상에 만년설이 있어 "빛나는 산"으로 불린다.',
     food: '우갈리, 냐마 초마(구운 고기), 필라우.',
@@ -315,8 +334,8 @@ export const landmarks = [
     lng: -74.0445,
     emoji: '🗽',
     color: '#34d399',
-    model: 'statue',
-    modelUrl: asset('models/statue.glb'),
+    model: 'statue', // 사실적 모델을 불러오는 동안 보이는 직접 제작 모델
+    ...realModel('statue'),
     desc: '1886년 프랑스가 미국에 선물한 자유의 상징.',
     culture: '이민자들을 맞이하던 뉴욕의 상징. 횃불은 자유의 빛을 의미한다.',
     food: '햄버거, 핫도그, 베이글, 뉴욕 피자.',
@@ -332,7 +351,8 @@ export const landmarks = [
     lng: -122.4783,
     emoji: '🌉',
     color: '#f97316',
-    model: 'goldengate',
+    model: 'goldengate', // 사실적 모델을 불러오는 동안 보이는 직접 제작 모델
+    ...realModel('goldengate'),
     desc: '샌프란시스코 만 입구를 잇는 길이 약 2.7km의 현수교 (1937년 개통).',
     culture: '"인터내셔널 오렌지"라는 주황빛 붉은색을 칠해 짙은 안개 속에서도 잘 보인다.',
     food: '사워도우 빵, 클램 차우더, 미션 부리토.',
@@ -348,7 +368,8 @@ export const landmarks = [
     lng: -88.5678,
     emoji: '🐍',
     color: '#84cc16',
-    model: 'chichen',
+    model: 'chichen', // 사실적 모델을 불러오는 동안 보이는 직접 제작 모델
+    ...realModel('chichen'),
     desc: '마야 문명의 고대 도시. 가운데 9단 계단식 쿠쿨칸 피라미드(엘 카스티요)가 유명하다.',
     culture: '네 면의 계단 91개씩에 꼭대기 한 단을 더하면 365 — 1년의 날 수와 같은 거대한 달력이다.',
     food: '타코, 과카몰레, 코치니타 피빌(유카탄식 돼지고기 요리).',
@@ -365,7 +386,8 @@ export const landmarks = [
     lng: -43.2105,
     emoji: '✝️',
     color: '#22d3ee',
-    model: 'christ', // 직접 제작 모델 (산 위에서 팔을 벌린 석상)
+    model: 'christ', // 사실적 모델을 불러오는 동안 보이는 직접 제작 모델
+    ...realModel('christ'),
     desc: '리우데자네이루를 내려다보는 높이 38m의 거대한 예수상.',
     culture: '브라질의 상징이자 세계 신(新) 7대 불가사의 중 하나.',
     food: '슈하스코(브라질식 바비큐), 페이조아다, 브리가데이루.',
@@ -382,6 +404,7 @@ export const landmarks = [
     emoji: '⛰️',
     color: '#4ade80',
     model: 'mountain',
+    // 사실적 무료 모델 중엔 유적이 잘 보이는 것이 없어 기존 로우폴리 모델 유지
     modelUrl: asset('models/machupicchu.glb'),
     desc: '해발 2,430m 안데스 산맥에 숨겨진 잉카 문명의 고대 도시.',
     culture: '"잃어버린 도시"로 불리며 1911년에야 세상에 알려졌다.',
@@ -398,7 +421,8 @@ export const landmarks = [
     lng: -109.3497,
     emoji: '🗿',
     color: '#a8a29e',
-    model: 'moai',
+    model: 'moai', // 사실적 모델을 불러오는 동안 보이는 직접 제작 모델
+    ...realModel('moai'),
     desc: '태평양 외딴섬 이스터섬(라파누이)에 서 있는 900여 개의 거대한 사람 얼굴 석상.',
     culture: '섬 사람들이 조상을 기리기 위해 만들었으며, 대부분 바다를 등지고 마을을 바라보고 서 있다.',
     food: '엠파나다, 우무(땅속 화덕 요리), 신선한 참치 요리.',
@@ -415,8 +439,8 @@ export const landmarks = [
     lng: 151.2153,
     emoji: '🎭',
     color: '#a78bfa',
-    model: 'opera',
-    modelUrl: asset('models/opera.glb'),
+    model: 'opera', // 사실적 모델을 불러오는 동안 보이는 직접 제작 모델
+    ...realModel('opera'),
     desc: '조개껍데기 모양 지붕이 인상적인 세계적 공연장.',
     culture: '20세기 건축의 걸작. 매년 수많은 공연과 행사가 열린다.',
     food: '미트 파이, 바비큐, 베지마이트 토스트.',
@@ -432,7 +456,8 @@ export const landmarks = [
     lng: 131.0369,
     emoji: '🪨',
     color: '#ea580c',
-    model: 'uluru',
+    model: 'uluru', // 사실적 모델을 불러오는 동안 보이는 직접 제작 모델
+    ...realModel('uluru'),
     desc: '호주 한가운데 사막에 솟은 높이 348m의 거대한 붉은 바위.',
     culture: '원주민 아난구족의 성지. 2019년부터는 바위에 오르는 것이 금지되었다.',
     food: '미트 파이, 바비큐, 부시 터커(호주 토종 식재료 요리).',
