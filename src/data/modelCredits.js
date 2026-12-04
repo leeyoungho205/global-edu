@@ -23,5 +23,6 @@ export const modelCredits = {
   christ: { author: 'JuanG3D', license: 'CC BY', url: 'https://sketchfab.com/3d-models/d143e5357efd42529777438d0f72c79c' },
   moai: { author: 'KrBenyo', license: 'CC BY', url: 'https://sketchfab.com/3d-models/7f6ba4808d5a4bb6b3dc515bd5ec3168' },
   opera: { author: 'Tanya Shkredova', license: 'CC BY', url: 'https://sketchfab.com/3d-models/8921d6616c10447d9025e4bbb7b9bb7c' },
+  machupicchu: { author: 'Nate Loper', license: 'CC BY', url: 'https://sketchfab.com/3d-models/ce5fa32af6cf46ca9de57e1a780db651' },
   uluru: { author: 'Nate Loper', license: 'CC BY', url: 'https://sketchfab.com/3d-models/89c0028622bc4aae82f08796a6295301' },
 }

@@ -403,9 +403,8 @@ export const landmarks = [
     lng: -72.545,
     emoji: '⛰️',
     color: '#4ade80',
-    model: 'mountain',
-    // 사실적 무료 모델 중엔 유적이 잘 보이는 것이 없어 기존 로우폴리 모델 유지
-    modelUrl: asset('models/machupicchu.glb'),
+    model: 'mountain', // 사실적 모델을 불러오는 동안 보이는 직접 제작 모델
+    ...realModel('machupicchu'),
     desc: '해발 2,430m 안데스 산맥에 숨겨진 잉카 문명의 고대 도시.',
     culture: '"잃어버린 도시"로 불리며 1911년에야 세상에 알려졌다.',
     food: '세비체, 로모 살타도, 키노아 요리.',

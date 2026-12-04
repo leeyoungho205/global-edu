@@ -34,12 +34,12 @@
 | moai.glb | 모아이 석상 | [Moai Easter Island statue](https://sketchfab.com/3d-models/7f6ba4808d5a4bb6b3dc515bd5ec3168) (KrBenyo) | CC BY 4.0 |
 | opera.glb | 시드니 오페라 하우스 | [Sydney Opera House](https://sketchfab.com/3d-models/8921d6616c10447d9025e4bbb7b9bb7c) (Tanya Shkredova) | CC BY 4.0 |
 | uluru.glb | 울루루 | [Uluru Ayers Rock – Northern Territory, Australia](https://sketchfab.com/3d-models/89c0028622bc4aae82f08796a6295301) (Nate Loper) | CC BY 4.0 |
+| machupicchu.glb | 마추픽추 | [Machu Picchu - Peru, Andes Mountains](https://sketchfab.com/3d-models/ce5fa32af6cf46ca9de57e1a780db651) (Nate Loper) | CC BY 4.0 |
 
 ## 기타 모델
 
 | 파일 | 랜드마크 | 모델 페이지 |
 |------|----------|-------------|
 | palace.glb | 경복궁(동양식 누각) | [Poly Pizza](https://poly.pizza/m/d1M5ncMBUDi) (CC BY) |
-| machupicchu.glb | 마추픽추 | [Poly Pizza](https://poly.pizza/m/8Z_bmeyDRsO) (CC BY) |
 
 모델을 불러오는 동안에는 코드로 만든 절차적 모델(`LandmarkModel.jsx`)이 잠깐 대신 보입니다.
