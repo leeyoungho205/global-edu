@@ -1,5 +1,6 @@
 import { useEffect, useState, useMemo } from 'react'
 import { latLngToVector3 } from '../utils/geo'
+import { asset } from '../utils/asset'
 
 // GeoJSON을 한 번만 받아 캐시 (여러 번 마운트돼도 재요청 안 함)
 let geoCache = null
@@ -14,7 +15,7 @@ export default function CountryBorders({ radius = 2.004, color = '#7dd3fc', opac
 
   useEffect(() => {
     if (geoCache) return
-    fetch('/countries.geojson')
+    fetch(asset('countries.geojson'))
       .then((r) => r.json())
       .then((d) => {
         geoCache = d
