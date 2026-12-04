@@ -7,6 +7,22 @@ import GltfLandmark from './GltfLandmark'
 
 const UP = new THREE.Vector3(0, 1, 0)
 
+// 절차적 모델은 약 2~4 유닛 → 지구본 표면 크기에 맞게 축소
+export const MARKER_BASE_SCALE = 0.065
+
+/**
+ * 카메라가 가까울수록(확대할수록) 모델을 크게, 멀면 거의 안 보이게 축소하는 배율.
+ * → 충분히 확대했을 때만 적당한 크기로 보이고, 멀리서는 받침 링만 보인다.
+ * (국가 라벨이 모델을 피할 때도 같은 크기 계산을 쓴다)
+ * @param {number} camDist 카메라~지구 중심 거리 (OrbitControls min 3 ~ max 10)
+ */
+export function markerZoomScale(camDist) {
+  // 가까울수록 1, 멀수록 0 (3.2에서 거의 1, 7.5에서 거의 0)
+  const zoom = THREE.MathUtils.clamp((7.5 - camDist) / (7.5 - 3.2), 0, 1)
+  // 충분히 가까워질 때까지 작게 유지
+  return THREE.MathUtils.lerp(0.12, 1.0, Math.pow(zoom, 1.6))
+}
+
 /**
  * 지구본 표면에 3D 랜드마크 모델을 "수직으로 세워" 배치한다.
  * - 위경도 → 표면 좌표로 위치
@@ -26,21 +42,13 @@ export default function SurfaceMarker({ data, radius = 2, onSelect, isActive }) 
     return { position: pos.toArray(), quaternion: q.toArray() }
   }, [data.lat, data.lng, radius])
 
-  // 절차적 모델은 약 2~4 유닛 → 지구본 표면 크기에 맞게 축소
-  const baseScale = 0.065
+  const baseScale = MARKER_BASE_SCALE
 
-  // 카메라가 가까울수록(확대할수록) 모델을 크게, 멀면 거의 안 보이게 축소한다.
-  // → 충분히 확대했을 때만 적당한 크기로 보이고, 멀리서는 받침 링만 보인다.
+  // 줌에 따라 모델 크기를 부드럽게 조절
   useFrame((state) => {
     if (!innerRef.current) return
     const t = state.clock.elapsedTime
-
-    // 카메라~지구중심 거리 (OrbitControls min 3 ~ max 10)
-    const camDist = state.camera.position.length()
-    // 가까울수록 1, 멀수록 0 (3.2에서 거의 1, 7.5에서 거의 0)
-    let zoom = THREE.MathUtils.clamp((7.5 - camDist) / (7.5 - 3.2), 0, 1)
-    zoom = Math.pow(zoom, 1.6) // 충분히 가까워질 때까지 작게 유지
-    const zoomScale = THREE.MathUtils.lerp(0.12, 1.0, zoom)
+    const zoomScale = markerZoomScale(state.camera.position.length())
 
     // 호버/활성 시 강조 + 활성 시 pulse
     const interact = isActive || hovered ? 1.3 : 1

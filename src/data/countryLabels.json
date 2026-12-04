@@ -237,7 +237,7 @@
 "capEn": "Brussels",
 "lat": 50.71,
 "lng": 4.325,
-"rank": 2
+"rank": 3
 },
 {
 "a3": "PRT",
@@ -467,6 +467,46 @@
 "capEn": "Tripoli",
 "lat": 28.595,
 "lng": 16.486,
+"rank": 3
+},
+{
+"a3": "GRC",
+"nameKo": "그리스",
+"nameEn": "Greece",
+"capKo": "아테네",
+"capEn": "Athens",
+"lat": 39.493,
+"lng": 21.726,
+"rank": 3
+},
+{
+"a3": "ARE",
+"nameKo": "아랍에미리트",
+"nameEn": "United Arab Emirates",
+"capKo": "아부다비",
+"capEn": "Abu Dhabi",
+"lat": 23.466,
+"lng": 54.547,
+"rank": 3
+},
+{
+"a3": "KHM",
+"nameKo": "캄보디아",
+"nameEn": "Cambodia",
+"capKo": "프놈펜",
+"capEn": "Phnom Penh",
+"lat": 12.648,
+"lng": 104.505,
+"rank": 3
+},
+{
+"a3": "MYS",
+"nameKo": "말레이시아",
+"nameEn": "Malaysia",
+"capKo": "쿠알라룸푸르",
+"capEn": "Kuala Lumpur",
+"lat": 2.529,
+"lng": 113.837,
 "rank": 3
 }
 ]

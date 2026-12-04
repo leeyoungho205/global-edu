@@ -19,18 +19,3 @@ export function latLngToVector3(lat, lng, radius = 1) {
 
   return new THREE.Vector3(x, y, z)
 }
-
-/**
- * 두 위경도 지점 사이의 각거리(도 단위) — 대원(great-circle) 거리.
- * 라벨이 랜드마크와 겹치는지 판단할 때 사용.
- */
-export function angularDistanceDeg(lat1, lng1, lat2, lng2) {
-  const toRad = Math.PI / 180
-  const a1 = lat1 * toRad
-  const a2 = lat2 * toRad
-  const dLng = (lng2 - lng1) * toRad
-  const cos =
-    Math.sin(a1) * Math.sin(a2) +
-    Math.cos(a1) * Math.cos(a2) * Math.cos(dLng)
-  return Math.acos(Math.min(1, Math.max(-1, cos))) / toRad
-}
