@@ -363,8 +363,7 @@ export const landmarks = [
     lng: -43.2105,
     emoji: '✝️',
     color: '#22d3ee',
-    model: 'christ',
-    modelUrl: '/models/christ.glb',
+    model: 'christ', // 직접 제작 모델 (산 위에서 팔을 벌린 석상)
     desc: '리우데자네이루를 내려다보는 높이 38m의 거대한 예수상.',
     culture: '브라질의 상징이자 세계 신(新) 7대 불가사의 중 하나.',
     food: '슈하스코(브라질식 바비큐), 페이조아다, 브리가데이루.',

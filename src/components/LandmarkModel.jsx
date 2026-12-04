@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import {
   LeaningTower, Parthenon, SagradaFamilia, StBasil, Neuschwanstein,
-  BurjKhalifa, AngkorWat, PetronasTowers, GoldenGate, ChichenItza, Moai, Uluru,
+  BurjKhalifa, AngkorWat, PetronasTowers, GoldenGate, ChichenItza, Moai, Uluru, ChristRedeemer,
 } from './models/WorldLandmarks'
 
 // 절차적(코드로 생성하는) 3D 랜드마크 모델 모음
@@ -229,34 +229,6 @@ function Statue() {
   )
 }
 
-// ── 예수상: 십자가 형태로 팔 벌린 형상 ──
-function Christ() {
-  return (
-    <group position={[0, -0.3, 0]}>
-      {/* 받침 */}
-      <mesh position={[0, 0.1, 0]}>
-        <boxGeometry args={[0.6, 0.2, 0.6]} />
-        <meshStandardMaterial color="#a8a29e" roughness={0.9} />
-      </mesh>
-      {/* 몸통 */}
-      <mesh position={[0, 0.9, 0]}>
-        <cylinderGeometry args={[0.18, 0.25, 1.4, 12]} />
-        <meshStandardMaterial color="#e5e7eb" roughness={0.7} />
-      </mesh>
-      {/* 양팔 */}
-      <mesh position={[0, 1.35, 0]}>
-        <boxGeometry args={[1.5, 0.16, 0.16]} />
-        <meshStandardMaterial color="#e5e7eb" roughness={0.7} />
-      </mesh>
-      {/* 머리 */}
-      <mesh position={[0, 1.7, 0]}>
-        <sphereGeometry args={[0.15, 16, 16]} />
-        <meshStandardMaterial color="#e5e7eb" roughness={0.7} />
-      </mesh>
-    </group>
-  )
-}
-
 // ── 오페라 하우스: 조개껍데기 모양 지붕들 ──
 function Opera() {
   return (
@@ -321,7 +293,6 @@ export default function LandmarkModel({ type, color, spin = true }) {
     case 'colosseum': model = <Colosseum />; break
     case 'mountain': model = <Mountain />; break
     case 'statue': model = <Statue />; break
-    case 'christ': model = <Christ />; break
     case 'opera': model = <Opera />; break
     // ── 직접 제작한 세계 랜드마크 (models/WorldLandmarks.jsx) ──
     case 'pisa': model = <LeaningTower />; break
@@ -334,6 +305,7 @@ export default function LandmarkModel({ type, color, spin = true }) {
     case 'petronas': model = <PetronasTowers />; break
     case 'goldengate': model = <GoldenGate />; break
     case 'chichen': model = <ChichenItza />; break
+    case 'christ': model = <ChristRedeemer />; break
     case 'moai': model = <Moai />; break
     case 'uluru': model = <Uluru />; break
     default: model = <Monument color={color} />

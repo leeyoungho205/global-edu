@@ -14,12 +14,11 @@
 | pyramid.glb | 피라미드 | https://poly.pizza/m/c-tEGK9e49p |
 | mountain.glb | 킬리만자로(산) | https://poly.pizza/m/6qp53W5djC5 |
 | statue.glb | 자유의 여신상 | https://poly.pizza/m/ef9Yd09Doxh |
-| christ.glb | 예수상 | https://poly.pizza/m/2binsxeOBve |
 | machupicchu.glb | 마추픽추 | https://poly.pizza/m/8Z_bmeyDRsO |
 | opera.glb | 시드니 오페라 하우스 | https://poly.pizza/m/8jExwEzwPAe |
 
 도쿄(LittlestTokyo)는 three.js 공식 예제 모델을 사용합니다.
-타지마할은 지구본 위에서는 코드로 만든 절차적 모델(`LandmarkModel.jsx`)을 사용합니다.
+타지마할과 예수상은 지구본 위에서는 코드로 만든 절차적 모델(`LandmarkModel.jsx`)을 사용합니다.
 
 ## 사진 출처
 

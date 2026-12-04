@@ -766,6 +766,130 @@ export function Moai() {
   )
 }
 
+// 예수상 옷 모양(옆에서 본 윤곽)을 돌려 깎아 만든 몸통 — 아래는 살짝 퍼지고 어깨에서 좁아짐
+function useRobeGeometry() {
+  return useMemo(() => {
+    const profile = [
+      [0.135, 0], [0.12, 0.12], [0.105, 0.4], [0.11, 0.62], [0.125, 0.78],
+      [0.12, 0.85], [0.08, 0.9], [0.04, 0.93], [0, 0.93],
+    ].map(([r, y]) => new THREE.Vector2(r, y))
+    return new THREE.LatheGeometry(profile, 20)
+  }, [])
+}
+
+// 팔 아래로 늘어진 소매 — 몸 쪽이 깊고 손목 쪽이 얕은 판 (오른쪽 기준, 왼쪽은 좌우 반전)
+function useSleeveGeometry() {
+  return useMemo(() => {
+    const shape = new THREE.Shape()
+    shape.moveTo(0, 0) // 겨드랑이
+    shape.lineTo(0.36, 0) // 손목 쪽 위
+    shape.lineTo(0.34, -0.05)
+    shape.lineTo(0.06, -0.24) // 몸 쪽 아래 (가장 깊게 늘어짐)
+    shape.lineTo(0, -0.22)
+    const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.035, bevelEnabled: false })
+    geo.translate(0, 0, -0.0175) // 두께 방향 가운데 정렬
+    return geo
+  }, [])
+}
+
+// ── 예수상(구세주 그리스도상): 코르코바두 산꼭대기에서 두 팔을 벌린 거대한 석상 ──
+export function ChristRedeemer() {
+  const robeGeo = useRobeGeometry()
+  const sleeveGeo = useSleeveGeometry()
+  const stone = '#e4e2d6' // 동석(soapstone) 타일로 덮인 밝은 회백색
+  const statueY = 0 // 석상 그룹 안에서 발 위치
+  const shoulderY = statueY + 0.84 // 어깨(팔) 높이
+  // 산비탈의 나무 (고정값 → 매번 같은 모양)
+  const trees = [
+    [0.75, 0.15, 0.3], [-0.7, 0.14, 0.45], [0.35, 0.22, -0.65], [-0.45, 0.2, -0.6],
+    [0.55, 0.11, 0.7], [-0.25, 0.16, 0.8], [0.85, 0.09, -0.35], [-0.85, 0.09, -0.15],
+  ]
+  return (
+    <group position={[0, -0.45, 0]}>
+      {/* 코르코바두 산 — 초록 숲 + 드러난 회색 바위 */}
+      <mesh position={[0, 0.25, 0]}>
+        <cylinderGeometry args={[0.3, 1.1, 0.5, 9]} />
+        <Mat color="#3f7d3a" rough={1} flatShading />
+      </mesh>
+      <mesh position={[0.12, 0.27, -0.08]} rotation={[0, 0.5, 0]}>
+        <cylinderGeometry args={[0.27, 0.75, 0.54, 6]} />
+        <Mat color="#7c7f7a" rough={1} flatShading />
+      </mesh>
+      {trees.map(([x, y, z], i) => (
+        <mesh key={i} position={[x, y, z]}>
+          <coneGeometry args={[0.07, 0.16, 6]} />
+          <Mat color="#2f6b2c" rough={1} />
+        </mesh>
+      ))}
+
+      {/* 정상 전망대 */}
+      <mesh position={[0, 0.525, 0]}>
+        <cylinderGeometry args={[0.32, 0.32, 0.05, 20]} />
+        <Mat color="#d6d3d1" rough={0.9} />
+      </mesh>
+      {/* 받침대 (안에 작은 예배당이 있음) */}
+      <mesh position={[0, 0.65, 0]}>
+        <boxGeometry args={[0.22, 0.2, 0.22]} />
+        <Mat color="#cbc5b8" rough={0.85} />
+      </mesh>
+      <mesh position={[0, 0.75, 0]}>
+        <boxGeometry args={[0.27, 0.04, 0.27]} />
+        <Mat color="#bdb6a8" rough={0.85} />
+      </mesh>
+
+      {/* 석상 (받침대 위에서 1.45배로 키워 잘 보이게) */}
+      <group position={[0, 0.77, 0]} scale={1.45}>
+        {/* 긴 옷을 입은 몸통 (앞뒤로 살짝 납작하게) */}
+        <mesh geometry={robeGeo} position={[0, statueY, 0]} scale={[1, 1, 0.75]}>
+          <Mat color={stone} rough={0.6} side={THREE.DoubleSide} />
+        </mesh>
+        {/* 허리띠 */}
+        <mesh position={[0, statueY + 0.5, 0]} scale={[1, 1, 0.75]}>
+          <cylinderGeometry args={[0.109, 0.109, 0.025, 20]} />
+          <Mat color="#cfccbf" rough={0.6} />
+        </mesh>
+        {/* 옷 앞자락의 세로 주름 */}
+        {[-0.045, 0, 0.045].map((x) => (
+          <mesh key={x} position={[x, statueY + 0.25, 0.082]}>
+            <boxGeometry args={[0.012, 0.45, 0.012]} />
+            <Mat color="#d2cfc2" rough={0.6} />
+          </mesh>
+        ))}
+
+        {/* 양팔 + 늘어진 소매 + 손 (s = 1 오른쪽, -1 왼쪽) */}
+        {[1, -1].map((s) => (
+          <group key={s} position={[s * 0.09, shoulderY, 0]} scale={[s, 1, 1]}>
+            {/* 팔 (몸 쪽이 굵고 손목 쪽이 가는 원기둥을 옆으로 눕힘) */}
+            <mesh position={[0.21, 0, 0]} rotation={[0, 0, -Math.PI / 2]}>
+              <cylinderGeometry args={[0.03, 0.045, 0.42, 10]} />
+              <Mat color={stone} rough={0.6} />
+            </mesh>
+            {/* 소매 */}
+            <mesh geometry={sleeveGeo} position={[0.02, 0.01, 0]}>
+              <Mat color={stone} rough={0.6} side={THREE.DoubleSide} />
+            </mesh>
+            {/* 손 */}
+            <mesh position={[0.45, -0.005, 0]}>
+              <boxGeometry args={[0.05, 0.035, 0.06]} />
+              <Mat color={stone} rough={0.6} />
+            </mesh>
+          </group>
+        ))}
+
+        {/* 머리 + 긴 머리카락 (살짝 앞으로 숙인 모습) */}
+        <mesh position={[0, statueY + 1.0, 0.01]}>
+          <sphereGeometry args={[0.065, 16, 12]} />
+          <Mat color={stone} rough={0.6} />
+        </mesh>
+        <mesh position={[0, statueY + 0.975, -0.012]}>
+          <cylinderGeometry args={[0.06, 0.07, 0.1, 12]} />
+          <Mat color="#d9d6ca" rough={0.6} />
+        </mesh>
+      </group>
+    </group>
+  )
+}
+
 // ═══════════════════ 오세아니아 ═══════════════════
 
 // ── 울루루: 사막 위에 솟은 거대한 붉은 바위 ──
