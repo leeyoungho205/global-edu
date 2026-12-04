@@ -132,7 +132,7 @@ function RotatingGlobe({ groupRef, targetRot, selected, onSelect, landmarks, lan
       {/* 나라 경계선 */}
       {showBorders && <CountryBorders radius={RADIUS + 0.004} />}
 
-      {/* 국가명 + 수도 라벨 (랜드마크와 겹치면 연장선으로 배치) */}
+      {/* 국가명 + 수도 라벨 (화면에서 서로·랜드마크와 겹치지 않게 자동 배치) */}
       {showLabels && (
         <CountryLabels lang={lang} radius={RADIUS} landmarks={landmarks} />
       )}
